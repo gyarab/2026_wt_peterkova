@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Neco o hre</title>
+    <title>Něco o hře</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
 
@@ -15,9 +15,16 @@
             min-height: 80px;
 
         }
-         body {
+                html, body {
+            min-height: 100%;
+        }
+
+        body {
             background-color: rgb(107, 152, 81);
             color: rgb(62, 26, 12);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
          button {
@@ -26,32 +33,46 @@
             border-radius: 5px;
             border: 0;
             background: rgb(62, 26, 12);
-        }     
+        }
+
+        .herni-plocha {
+            background-color: rgb(107, 152, 81);
+            border-radius: 15px;
+            min-height: 500px;
+            padding: 20px;
+        }       
+
+        footer {
+            margin-top: auto;
+            border-top: 2px solid rgb(62, 26, 12);
+            width: 100%;
+        }
+
+        nav {
+        background-color: rgb(107, 152, 81);
+        border-bottom: 2px solid rgb(62, 26, 12);
+        width: 100%;
+    }
     
     </style>
+
 </head>
 <body>
 
-    <nav class="navbar md:navbar-expand bg-1 sticky-top shadow-sm">
-
+    <nav class="navbar sticky-top">
     <div class="container">
 
-        <a class="navbar-brand fw-bold" href="index.html">
-             Úvodní strana
-        </a>
+    <!-- Hamburger -->
+    <button class="btn-icon navbar-toggler ms-auto d-md-none"
+        type="button"
+        data-bs-toggle="drawer"
+        data-bs-target="#menu"
+        aria-controls="menu"
+        aria-expanded="false">
 
-        <!-- Hamburger -->
+        <span class="navbar-toggler-icon"></span>
 
-        <button class="btn-icon navbar-toggler"
-            type="button"
-            data-bs-toggle="drawer"
-            data-bs-target="#menu"
-            aria-controls="menu"
-            aria-expanded="false">
-
-            <span class="navbar-toggler-icon"></span>
-
-        </button>
+    </button>
 
         <!-- menu -->
         <dialog class="drawer drawer-end"
@@ -73,15 +94,17 @@
 
             <div class="drawer-body">
 
-                <ul class="navbar-nav ms-auto">
+                <ul class="navbar-nav ms-auto"> 
+                    
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Hra</a>
+                    </li>
 
                     <li class="nav-item">
                         <a class="nav-link" href="pravidla.html">Pravidla hry</a>
                     </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="Neco.html">Něco o hře</a>
-                    </li>
+                   
 
 
                 </ul>
@@ -93,17 +116,18 @@
     </div>
 
 </nav>
+    <main>
     <div class="container">
         <h1>Něco o hře</h1>
 
         <div class="row g-4 row-cols-1 row-cols-md-2 row-cols-lg-3">
             <div class="col">
-           
-            </div>
-            
-     
 
-    
+            </div>
+        </div>
+    </div>
+</main>
+
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
 </body>
-</html>    
+</html>
