@@ -1,0 +1,31 @@
+
+
+body {
+    background-color: #eaf5df;
+    color: #284328;
+}
+
+
+h1, h2 {
+    color: #285c27;
+    font-weight: bold;
+}
+
+
+#uvod {
+    min-height: 250px;
+}
+
+#hra {
+    background-color: #f7fff1;
+    border-radius: 15px;
+}
+
+#hraci-plocha {
+    max-width: 700px;
+    margin: 20px auto;
+}
+
+footer {
+    margin-top: 30px;
+}
