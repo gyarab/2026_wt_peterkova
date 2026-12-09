@@ -1,75 +1,16 @@
 
-body {
-    background-color: #edf3e6;
-    color: #333;
+/* Jednotlivé stránky */
+.stranka {
+    min-height: 450px;
 }
 
-h1 {
-    color: #285c27;
-    margin-bottom: 20px;
-}
-
-h2 {
-    color: #285c27;
-    margin-bottom: 25px;
-}
-
+/* Úvodní stránka */
 #uvod {
-    padding-top: 70px !important;
-    padding-bottom: 70px !important;
+    padding-top: 100px !important;
 }
 
+/* Herní plocha */
 #hra {
     background-color: #f8faf5;
     border-radius: 12px;
-}
-
-.udaje {
-    display: flex;
-    justify-content: center;
-    gap: 35px;
-    margin-bottom: 25px;
-    font-weight: bold;
-}
-
-#hraci-plocha {
-    max-width: 650px;
-    margin: auto;
-}
-
-.dira {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    border: none;
-    border-radius: 50%;
-    background-color: #795438;
-    box-shadow: inset 0 5px 8px #49321e;
-    font-size: 40px;
-    cursor: pointer;
-}
-
-.dira.krtek {
-    background-color: #a4c77c;
-}
-
-.dira:hover {
-    filter: brightness(1.1);
-}
-
-#zprava {
-    font-weight: bold;
-    color: #285c27;
-    min-height: 25px;
-}
-
-#pravidla {
-    padding-top: 50px;
-}
-
-#pravidla p {
-    margin-bottom: 8px;
-}
-
-footer {
-    margin-top: 30px;
 }

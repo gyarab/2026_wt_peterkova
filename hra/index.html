@@ -13,15 +13,14 @@
 </head>
 
 <body>
-    <a href="#hra" id="start-hra" class="btn btn-success btn-lg">
-    Hrát hru
-</a>
 
     <!-- Navigace -->
     <nav class="navbar navbar-expand-md navbar-dark bg-success">
         <div class="container">
 
-            <a class="navbar-brand" href="#uvod">Vem krtka lopatou!</a>
+            <a class="navbar-brand" href="#" data-stranka="uvod">
+                Vem krtka lopatou!
+            </a>
 
             <button class="navbar-toggler" type="button"
                 data-bs-toggle="collapse"
@@ -31,17 +30,19 @@
 
             <div class="collapse navbar-collapse" id="menu">
                 <ul class="navbar-nav ms-auto">
+
                     <li class="nav-item">
-                        <a class="nav-link" href="#uvod">Úvod</a>
+                        <a class="nav-link" href="#" data-stranka="uvod">Úvod</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#hra">Hra</a>
+                        <a class="nav-link" href="#" data-stranka="hra">Hra</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#pravidla">Pravidla</a>
+                        <a class="nav-link" href="#" data-stranka="pravidla">Pravidla</a>
                     </li>
+
                 </ul>
             </div>
 
@@ -49,8 +50,8 @@
     </nav>
 
 
-    <!-- Úvod -->
-    <section id="uvod" class="container text-center py-5">
+    <!-- ÚVODNÍ STRÁNKA -->
+    <section id="uvod" class="stranka container text-center py-5">
 
         <h1>Vem krtka lopatou!</h1>
 
@@ -58,15 +59,15 @@
             Krtci nám ničí zahradu. Zkus jich co nejvíce pochytat!
         </p>
 
-        <a href="#hra" class="btn btn-success btn-lg">
+        <button id="start-hra" class="btn btn-success btn-lg">
             Hrát hru
-        </a>
+        </button>
 
     </section>
 
 
-    <!-- Hra -->
-    <section id="hra" class="container text-center py-5">
+    <!-- HERNÍ STRÁNKA -->
+    <section id="hra" class="stranka container text-center py-5 d-none">
 
         <h2>Chyť krtka!</h2>
 
@@ -76,7 +77,6 @@
         </div>
 
         <div id="hraci-plocha" class="row row-cols-2 row-cols-sm-3 row-cols-md-4 g-3">
-            <!-- Díry vytvoří JavaScript -->
         </div>
 
         <button id="nova-hra" class="btn btn-success mt-4">
@@ -88,10 +88,10 @@
     </section>
 
 
-    <!-- Pravidla -->
-    <section id="pravidla" class="container text-center py-5">
+    <!-- PRAVIDLA -->
+    <section id="pravidla" class="stranka container text-center py-5 d-none">
 
-        <h2>Pravidla</h2>
+        <h2>Pravidla hry</h2>
 
         <p>1. Klikni na tlačítko Nová hra.</p>
         <p>2. Počkej, až se objeví krtek.</p>
