@@ -1,115 +1,83 @@
-
 <!DOCTYPE html>
-<html lang="cs">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hra</title>
 
-    <title>Vem krtka lopatou!</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
 </head>
-
 <body>
 
-    <!-- Navigace -->
-    <nav class="navbar navbar-expand-md navbar-dark bg-success">
-        <div class="container">
+    <nav class="navbar md:navbar-expand bg-1 sticky-top shadow-sm">
 
-            <a class="navbar-brand" href="#" data-stranka="uvod">
-                Vem krtka lopatou!
-            </a>
+    <div class="container">
 
-            <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#menu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
 
-            <div class="collapse navbar-collapse" id="menu">
+        <!-- Hamburger -->
+
+        <button class="btn-icon navbar-toggler"
+            type="button"
+            data-bs-toggle="drawer"
+            data-bs-target="#menu"
+            aria-controls="menu"
+            aria-expanded="false">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <!-- menu -->
+        <dialog class="drawer drawer-end"
+            tabindex="-1"
+            id="menu">
+
+            <div class="drawer-header">
+
+                <h5 class="drawer-title">
+                    Menu
+                </h5>
+
+                <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="drawer">
+                </button>
+
+            </div>
+
+            <div class="drawer-body">
+
                 <ul class="navbar-nav ms-auto">
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#" data-stranka="uvod">Úvod</a>
+                        <a class="nav-link" href="pravidla.html">Pravidla hry</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#" data-stranka="hra">Hra</a>
+                        <a class="nav-link" href="Neco.html">Něco o hře</a>
                     </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="#" data-stranka="pravidla">Pravidla</a>
-                    </li>
 
                 </ul>
+
             </div>
 
-        </div>
-    </nav>
+        </dialog>
 
+    </div>
 
-    <!-- ÚVODNÍ STRÁNKA -->
-    <section id="uvod" class="stranka container text-center py-5">
+</nav>
+    <div class="container">
+        <h1>HRA</h1>
 
-        <h1>Vem krtka lopatou!</h1>
+        <div class="row g-4 row-cols-1 row-cols-md-2 row-cols-lg-3">
+            <div class="col">
+           
+            </div>
+            
+     
 
-        <p class="lead">
-            Krtci nám ničí zahradu. Zkus jich co nejvíce pochytat!
-        </p>
-
-        <button id="start-hra" class="btn btn-success btn-lg">
-            Hrát hru
-        </button>
-
-    </section>
-
-
-    <!-- HERNÍ STRÁNKA -->
-    <section id="hra" class="stranka container text-center py-5 d-none">
-
-        <h2>Chyť krtka!</h2>
-
-        <div class="udaje">
-            <p>Skóre: <span id="skore">0</span></p>
-            <p>Zbývající čas: <span id="cas">30</span> s</p>
-        </div>
-
-        <div id="hraci-plocha" class="row row-cols-2 row-cols-sm-3 row-cols-md-4 g-3">
-        </div>
-
-        <button id="nova-hra" class="btn btn-success mt-4">
-            Nová hra
-        </button>
-
-        <p id="zprava" class="mt-3"></p>
-
-    </section>
-
-
-    <!-- PRAVIDLA -->
-    <section id="pravidla" class="stranka container text-center py-5 d-none">
-
-        <h2>Pravidla hry</h2>
-
-        <p>1. Klikni na tlačítko Nová hra.</p>
-        <p>2. Počkej, až se objeví krtek.</p>
-        <p>3. Klikni na něj a získáš bod.</p>
-        <p>4. Máš 30 sekund na to, abys jich pochytala co nejvíce.</p>
-
-    </section>
-
-
-    <!-- Patička -->
-    <footer class="bg-success text-white text-center py-3">
-        <p class="mb-0">Vytvořila: Tvoje jméno</p>
-    </footer>
-
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"></script>
-
-    <script src="script.js"></script>
-
+    
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
 </body>
-</html>
+</html>    
