@@ -15,9 +15,16 @@
             min-height: 80px;
 
         }
-         body {
+                html, body {
+            min-height: 100%;
+        }
+
+        body {
             background-color: rgb(107, 152, 81);
             color: rgb(62, 26, 12);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
          button {
@@ -34,6 +41,12 @@
             min-height: 500px;
             padding: 20px;
         }       
+
+        footer {
+            margin-top: auto;
+            border-top: 2px solid rgb(62, 26, 12);
+            width: 100%;
+        }
     
     </style>
 
@@ -96,15 +109,17 @@
     </div>
 
 </nav>
+    <main>
     <div class="container">
         <h1>HRA</h1>
 
         <div class="row g-4 row-cols-1 row-cols-md-2 row-cols-lg-3">
             <div class="col">
-           
+
             </div>
         </div>
     </div>
+</main>
 
     <footer class="py-4">
         <div class="container">
