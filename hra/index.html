@@ -59,61 +59,30 @@
 </head>
 <body>
 
-    <nav class="navbar sticky-top">
+ 
+<nav class="navbar sticky-top">
     <div class="container">
 
-    <!-- Hamburger -->
-    <button class="btn-icon navbar-toggler ms-auto d-md-none"
+        
+        <div class="d-none d-md-flex ms-auto gap-4">
+            <a class="nav-link" href="pravidla.html">Pravidla hry</a>
+            <a class="nav-link" href="Neco.html">Něco o hře</a>
+        </div>
+
+    
+        <button class="navbar-toggler ms-auto d-md-none"
             type="button"
-            data-bs-toggle="drawer"
+            data-bs-toggle="collapse"
             data-bs-target="#menu"
             aria-controls="menu"
-            aria-expanded="false">
+            aria-expanded="false"
+            aria-label="Otevřít menu">
 
             <span class="navbar-toggler-icon"></span>
-
         </button>
 
-        <!-- menu -->
-        <dialog class="drawer drawer-end"
-            tabindex="-1"
-            id="menu">
-
-            <div class="drawer-header">
-
-                <h5 class="drawer-title">
-                    Menu
-                </h5>
-
-                <button type="button"
-                    class="btn-close"
-                    data-bs-dismiss="drawer">
-                </button>
-
-            </div>
-
-            <div class="drawer-body">
-
-                <ul class="navbar-nav ms-auto">
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="pravidla.html">Pravidla hry</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="Neco.html">Něco o hře</a>
-                    </li>
-
-
-                </ul>
-
-            </div>
-
-        </dialog>
-
-    </div>
-
 </nav>
+
     <main>
     <div class="container">
         <h1>HRA</h1>
