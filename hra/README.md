@@ -49,3 +49,4 @@ krtek.png - obrázek krtka (https://www.pngegg.com/cs/png-wgqiu/download)
 - CSS
 - Bootstrap
 - JavaScript
+- S tím jak měřit čas a s animacemi krtků mi pomáhala AI (ChatGPT)

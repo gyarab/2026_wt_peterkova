@@ -82,11 +82,7 @@
         }
 
         @media (max-width: 550px) {
-            .horni-lista {
-                padding: 15px;
-                font-size: 20px;
-            }
-
+            
             .herni-plocha {
                 grid-template-columns: repeat(3, 90px);
                 gap: 15px;
@@ -194,7 +190,7 @@
         <h2 id="vysledek">0</h2>
 
         <button onclick="location.reload()">
-            Hrát znovu
+            Hrát znovu (JO)
         </button>
 
     </div>
@@ -225,17 +221,21 @@
 
         // Zobrazí náhodného krtka v náhodné díře
 
-        function ukazKrtka() {
+       
+    function ukazKrtka() {
 
-            if (!hraBezi) return;
+        if (!hraBezi) return;
 
-            const nahodneCislo = Math.floor(
-                Math.random() * diry.length
-            );
+        // Kolik krtků se má najednou ukázat
+        const pocetKrtku = Math.floor(Math.random() * 2) + 3;
 
-            aktivniDira = diry[nahodneCislo];
+        // Zamíchání děr
+        const nahodneDiry = [...diry].sort(() => Math.random() - 0.5);
 
-            const obrazek = aktivniDira.querySelector("img");
+        // Zobrazení krtků
+        nahodneDiry.slice(0, pocetKrtku).forEach(dira => {
+
+            const obrazek = dira.querySelector("img");
 
             const nahodnyKrtek = Math.floor(
                 Math.random() * krtci.length
@@ -243,20 +243,23 @@
 
             obrazek.src = krtci[nahodnyKrtek];
 
-            aktivniDira.classList.add("ukazat");
+            dira.classList.add("ukazat");
 
-            // Krtek po 1 sekundě zaleze
+        });
 
-            timeoutKrtek = setTimeout(() => {
+        // Po půl sekundě všichni zaleznou
+        timeoutKrtek = setTimeout(() => {
 
-                schovejKrtka();
+            diry.forEach(dira => {
+                dira.classList.remove("ukazat");
+            });
 
-                dalsiKrtek = setTimeout(
-                    ukazKrtka, 200
-                );
+            dalsiKrtek = setTimeout(ukazKrtka, 200);
 
-            }, 1000);
-        }
+        }, 500);
+
+    }
+
 
         // Schová aktuálního krtka
 
