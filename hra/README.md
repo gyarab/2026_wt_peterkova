@@ -6,7 +6,7 @@
 
 Na začátku hry se zobrazí herní plocha, na které se postupně objevuje krtek. Hráč se snaží krtka co nejrychleji najít a kliknout na něj
 
-- **Začátek hry:** Po spuštění nové hry se vynuluje skóre a spustí se herní čas
+- **Začátek hry:** Po spuštění nové hry se vynuluje skóre 
 - **Průběh hry:** Krtek se náhodně objevuje na různých místech herní plochy
 - **Kliknutí na krtka:** Za správné kliknutí hráč získá bod
 - **Kliknutí mimo krtka:** Skóre se nezmění
