@@ -221,21 +221,17 @@
 
         // Zobrazí náhodného krtka v náhodné díře
 
-       
-    function ukazKrtka() {
+        function ukazKrtka() {
 
-        if (!hraBezi) return;
+            if (!hraBezi) return;
 
-        // Kolik krtků se má najednou ukázat
-        const pocetKrtku = Math.floor(Math.random() * 2) + 3;
+            const nahodneCislo = Math.floor(
+                Math.random() * diry.length
+            );
 
-        // Zamíchání děr
-        const nahodneDiry = [...diry].sort(() => Math.random() - 0.5);
+            aktivniDira = diry[nahodneCislo];
 
-        // Zobrazení krtků
-        nahodneDiry.slice(0, pocetKrtku).forEach(dira => {
-
-            const obrazek = dira.querySelector("img");
+            const obrazek = aktivniDira.querySelector("img");
 
             const nahodnyKrtek = Math.floor(
                 Math.random() * krtci.length
@@ -243,23 +239,20 @@
 
             obrazek.src = krtci[nahodnyKrtek];
 
-            dira.classList.add("ukazat");
+            aktivniDira.classList.add("ukazat");
 
-        });
+            // Krtek po 1 sekundě zaleze
 
-        // Po půl sekundě všichni zaleznou
-        timeoutKrtek = setTimeout(() => {
+            timeoutKrtek = setTimeout(() => {
 
-            diry.forEach(dira => {
-                dira.classList.remove("ukazat");
-            });
+                schovejKrtka();
 
-            dalsiKrtek = setTimeout(ukazKrtka, 200);
+                dalsiKrtek = setTimeout(
+                    ukazKrtka, 200
+                );
 
-        }, 500);
-
-    }
-
+            }, 500);
+        }
 
         // Schová aktuálního krtka
 
