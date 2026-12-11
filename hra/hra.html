@@ -12,12 +12,6 @@
             box-sizing: border-box;
         }
 
-        .krabice {
-            border: 2px rgb(62, 26, 12);
-            padding: 1rem;
-            min-height: 80px;
-        }
-
         body {
             background-color: rgb(107, 152, 81);
             color: rgb(62, 26, 12);
@@ -162,19 +156,182 @@
    
     
 
-        <div class="krabice">
+        <div>
             Skóre: <span id="skore">0</span>
         </div>
 
-        <div class="krabice">
+        <div>
             Čas: <span id="cas">30</span> s
         </div>
 
-        
 
+    <div class="herni-plocha" id="herniPlocha">
 
+        <div class="dira"><img class="krtek"></div>
+        <div class="dira"><img class="krtek"></div>
+        <div class="dira"><img class="krtek"></div>
 
+        <div class="dira"><img class="krtek"></div>
+        <div class="dira"><img class="krtek"></div>
+        <div class="dira"><img class="krtek"></div>
 
+        <div class="dira"><img class="krtek"></div>
+        <div class="dira"><img class="krtek"></div>
+        <div class="dira"><img class="krtek"></div>
+
+    </div>
+
+    <div class="konec-hry" id="konecHry">
+
+        <h2>KONEC HRY!</h2>
+
+        <p>Tohle je tvoje skóre:</p>
+
+        <h2 id="vysledek">0</h2>
+
+        <button onclick="location.reload()">
+            Hrát znovu (JO)
+        </button>
+
+    </div>
+
+    <script>
+
+        let skore = 0;
+        let cas = 30;
+        let hraBezi = true;
+
+        const diry = document.querySelectorAll(".dira");
+
+        const skoreText = document.getElementById("skore");
+        const casText = document.getElementById("cas");
+
+        const konecHry = document.getElementById("konecHry");
+
+        let aktivniDira = null;
+        let timeoutKrtek = null;
+        let dalsiKrtek = null;
+
+        // Náhodný výběr jednoho ze dvou krtků
+
+        const krtci = [
+            "krtek.png",
+            "krtekk.png"
+        ];
+
+        // Zobrazí náhodného krtka v náhodné díře
+
+        function ukazKrtka() {
+
+            if (!hraBezi) return;
+
+            const nahodneCislo = Math.floor(
+                Math.random() * diry.length
+            );
+
+            aktivniDira = diry[nahodneCislo];
+
+            const obrazek = aktivniDira.querySelector("img");
+
+            const nahodnyKrtek = Math.floor(
+                Math.random() * krtci.length
+            );
+
+            obrazek.src = krtci[nahodnyKrtek];
+
+            aktivniDira.classList.add("ukazat");
+
+            // Krtek po 1 sekundě zaleze
+
+            timeoutKrtek = setTimeout(() => {
+
+                schovejKrtka();
+
+                dalsiKrtek = setTimeout(
+                    ukazKrtka, 200
+                );
+
+            }, 700);
+        }
+
+        // Schová aktuálního krtka
+
+        function schovejKrtka() {
+
+            if (aktivniDira) {
+                aktivniDira.classList.remove("ukazat");
+                aktivniDira = null;
+            }
+
+        }
+
+        // Kliknutí na krtka
+
+        diry.forEach(dira => {
+
+            dira.addEventListener("click", function() {
+
+                if (!hraBezi) return;
+
+                if (dira === aktivniDira) {
+
+                    skore++;
+
+                    skoreText.textContent = skore;
+
+                    clearTimeout(timeoutKrtek);
+                    clearTimeout(dalsiKrtek);
+
+                    schovejKrtka();
+
+                    dalsiKrtek = setTimeout(
+                        ukazKrtka, 200
+                    );
+
+                }
+
+            });
+
+        });
+
+        // Odpočítávání času
+
+        const odpocet = setInterval(() => {
+
+            cas--;
+
+            casText.textContent = cas;
+
+            if (cas <= 0) {
+
+                clearInterval(odpocet);
+
+                hraBezi = false;
+
+                clearTimeout(timeoutKrtek);
+                clearTimeout(dalsiKrtek);
+
+                schovejKrtka();
+
+                document.getElementById(
+                    "herniPlocha"
+                ).style.display = "none";
+
+                konecHry.style.display = "block";
+
+                document.getElementById(
+                    "vysledek"
+                ).textContent = skore;
+
+            }
+
+        }, 1000);
+
+        // Spuštění hry
+
+        ukazKrtka();
+
+    </script>
 
     <footer class="py-4">
         <div class="container">
