@@ -1,4 +1,4 @@
-# VemKrtkaLopatou
+# Vem Krtka Lopatou
 
 **Autor:** [Violeta Peterková]
 
